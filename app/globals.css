@@ -1,26 +1,89 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand */
+  --color-brand-red: #C8102E;
+  --color-brand-black: #1A1A1A;
+
+  /* Accents */
+  --color-accent-yellow: #FFCC00;
+  --color-accent-blue: #0055FF;
+  --color-accent-red: #e63b2e;
+
+  /* Layout */
+  --color-background: #F5F0E8;
+  --color-surface: #FFFFFF;
+  --color-outline: #1A1A1A;
+
+  /* Semantic */
+  --color-muted: #6B7280;
+  --color-success: #16A34A;
+  --color-danger: #DC2626;
+  --color-warning: #D97706;
+
+  /* Chart series */
+  --color-chart-1: #C8102E;
+  --color-chart-2: #1A1A1A;
+  --color-chart-3: #FFCC00;
+  --color-chart-4: #0055FF;
+  --color-chart-5: #D97706;
+
+  /* shadcn compat */
+  --color-foreground: #1A1A1A;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #1A1A1A;
+  --color-primary: #1A1A1A;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #F5F0E8;
+  --color-secondary-foreground: #1A1A1A;
+  --color-border: #1A1A1A;
+  --color-input: #1A1A1A;
+  --color-ring: #C8102E;
+  --color-destructive: #DC2626;
+  --color-muted-foreground: #6B7280;
+  --color-accent: #FFCC00;
+  --color-accent-foreground: #1A1A1A;
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #1A1A1A;
+
+  /* Border radius — Bauhaus: minimal */
+  --radius: 0.125rem;
+
+  /* Fonts */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+  --font-mono: monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer utilities {
+  .neo-shadow {
+    box-shadow: 4px 4px 0 #1a1a1a;
+  }
+  .neo-shadow-red {
+    box-shadow: 4px 4px 0 #C8102E;
+  }
+  .neo-shadow-lg {
+    box-shadow: 6px 6px 0 #1a1a1a;
+  }
+  .thick-border {
+    border: 2px solid #1a1a1a;
+  }
+  .font-heading {
+    font-family: var(--font-space-grotesk), sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background-color: #F5F0E8;
+    color: #1A1A1A;
+    font-family: var(--font-inter), sans-serif;
+  }
 }
